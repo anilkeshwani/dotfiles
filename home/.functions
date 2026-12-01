@@ -72,6 +72,10 @@ claude-personal() { claude_with_config_dir "${CLAUDE_CONFIG_DIR_PERSONAL}" "$@";
 # Second ai-coustics seat
 claude-extra() { claude_with_config_dir "${CLAUDE_CONFIG_DIR_EXTRA}" "$@"; }
 
+# Claude Code in a tinted Ghostty window; see docs/ghostty-claude-session-tint.md.
+# Other launchers take the same prefix: CLAUDE_TINT=1 claude-extra
+claude-tint() { CLAUDE_TINT="${CLAUDE_TINT:-1}" command claude "$@"; }
+
 set-gpu() {
     if [ -z "$1" ]; then
         echo "Enter the GPU ID(s) comma-separated for multiple GPUs, e.g., 0,1:"
