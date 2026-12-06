@@ -116,16 +116,23 @@ The extra seat has no Perplexity. It gets Computer results through the main seat
 
 Run Python scripts with `uv run --script path/to/script.py`, not by `chmod +x` and executing them.
 
-### Subagents: match the model to the task
+### Delegated model calls: cheapest model that does the job
 
-Since subagents inherit the parent session's model unless told otherwise, explicitly specify the model to use for subagents or workflow according to task complexity. 
+This covers every model call that someone else's tokens pay for: Claude subagents, workflows, Codex CLI (`codex exec`) and any other agent. A subagent inherits its parent's model and a CLI uses its configured default, so neither is a choice. Pick the cheapest model and reasoning effort that will do the job well, and state both explicitly on every call. Escalate one tier only after the cheaper tier has failed or is clearly inadequate for the task. The most capable tier costs several times more than the next one down and is never the unexamined default. One Codex project on `gpt-6-astra` at high effort cost about $1,300, and the same kind of work on `gpt-6.2-sol` cost about $30.
 
 With Claude models:
 
 - **Haiku**: mechanical work with a known target, such as file and symbol searches, counting, fetching a page or running a command and reporting its output.
 - **Sonnet**: the default for delegated work. Implementing a well-specified module, writing tests, fixing bugs from a concrete findings list, data and build scripts, content written to a clear brief.
-- **Opus**: work where reasoning and judgemnent are important such as architecture, subtle concurrency or protocol logic, code review and debugging without a reproduction.
+- **Opus**: work where reasoning and judgment are important such as architecture, subtle concurrency or protocol logic, code review and debugging without a reproduction.
 - **Fable**: the very hardest work requiring strong reasoning; use only when a weaker model is likely to fail or need their output redone.
+
+With OpenAI models in Codex (pass `-m MODEL` and `-c model_reasoning_effort=EFFORT`):
+
+- **`gpt-5.6-luna`**: mechanical work, as for Haiku.
+- **`gpt-6.1-terra`**: visual review and design critique.
+- **`gpt-6.2-sol`**: the default for implementation, at medium effort; use high effort for hard implementation.
+- **`gpt-6.2-astra`**: the hardest work, only after Sol has failed. Its API rates are 5x Sol's.
 
 Other agents apply the same rule with their own model tiers.
 

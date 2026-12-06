@@ -23,6 +23,8 @@ Claude Code-only skills stay under `home/.claude/skills`. `agents/codex/skills` 
 Codex configuration is machine-local. The installer does not read, modify or
 link `~/.codex/config.toml`.
 
+The file holds plugin paths and other local state, so the repo does not carry it. Set the default model there by hand: `model = "gpt-6.2-sol"` and `model_reasoning_effort = "medium"`. A higher-priced default such as `gpt-6-astra` bills about 5x as much per token.
+
 Changed Codex files are backed up under `~/.local/state/dotfiles-backups/` before the
 installer updates them.
 
