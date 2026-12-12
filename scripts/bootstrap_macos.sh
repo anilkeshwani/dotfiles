@@ -75,7 +75,7 @@ install_docker() {
 install_personal_python_tools() {
     echo "--- Installing personal Python CLI tools via uv ---"
     local tool
-    for tool in arxiv-mcp-server git-filter-repo hf pipreqs; do
+    for tool in git-filter-repo hf pipreqs; do
         uv tool install --quiet "${tool}"
     done
     uv tool install --quiet pymupdf --with pymupdf4llm
