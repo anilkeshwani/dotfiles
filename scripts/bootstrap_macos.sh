@@ -39,6 +39,10 @@ install_homebrew() {
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     fi
     eval "$(/opt/homebrew/bin/brew shellenv)"
+    # Homebrew ignores third-party taps until they are trusted. Trust only
+    # what the Brewfile takes from my own tap.
+    brew tap anilkeshwani/tap
+    brew trust --cask anilkeshwani/tap/tessera
     echo "--- Installing Brewfile packages ---"
     brew bundle --file "${REPO_DIR}/Brewfile"
 }
