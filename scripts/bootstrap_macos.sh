@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Bootstrap a Mac for development: Homebrew and the Brewfile, Rust, uv and its
-# tools, mise and its tools, Claude Code, then the dotfiles themselves.
+# tools, mise and its tools, Claude Code, agy, then the dotfiles themselves.
 # Safe to rerun: each step skips what is already installed.
 # Run: bash scripts/bootstrap_macos.sh
 
@@ -56,6 +56,23 @@ install_personal_python_tools() {
     uv tool install --quiet "git+https://github.com/anilkeshwani/arxivbot"
 }
 
+# ---------------------------------------------------------------------------
+# Antigravity CLI (agy), with Google's installer. It ends by running
+# `agy install`, which may edit ~/.zshrc and friends, and has no flag to skip
+# that. Running it before install.py makes that harmless: install.py backs up
+# any rc file it finds and replaces it with the tracked symlink. On a rerun the
+# installer exits early because agy exists, and agy updates itself.
+# ---------------------------------------------------------------------------
+
+install_agy() {
+    if command -v agy >/dev/null 2>&1; then
+        echo "--- agy already installed ---"
+        return
+    fi
+    echo "--- Installing agy ---"
+    curl -fsSL https://antigravity.google/cli/install.sh | bash
+}
+
 main() {
     echo "=== Bootstrap starting ==="
 
@@ -67,6 +84,7 @@ main() {
     install_personal_python_tools
     install_mise
     install_claude
+    install_agy
     echo "--- Linking dotfiles ---"
     uv run --script "${REPO_DIR}/install.py"
 
