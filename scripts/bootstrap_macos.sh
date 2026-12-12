@@ -48,6 +48,27 @@ install_homebrew() {
 }
 
 # ---------------------------------------------------------------------------
+# Docker Desktop, with Docker's installer. It updates itself after that.
+# --user does the privileged setup now (the docker CLI links in
+# /usr/local/bin), so first launch asks for no password.
+# ---------------------------------------------------------------------------
+
+install_docker() {
+    if [ -d /Applications/Docker.app ]; then
+        echo "--- Docker Desktop already installed ---"
+        return
+    fi
+    echo "--- Installing Docker Desktop ---"
+    local dmg
+    dmg="$(mktemp -d)/Docker.dmg"
+    curl -fL -o "${dmg}" https://desktop.docker.com/mac/main/arm64/Docker.dmg
+    sudo hdiutil attach -nobrowse "${dmg}"
+    sudo /Volumes/Docker/Docker.app/Contents/MacOS/install --accept-license --user="${USER}"
+    sudo hdiutil detach /Volumes/Docker
+    rm -f "${dmg}"
+}
+
+# ---------------------------------------------------------------------------
 # Personal Python CLI tools, on top of the shared ones
 # ---------------------------------------------------------------------------
 
@@ -66,6 +87,7 @@ main() {
 
     install_xcode_clt
     install_homebrew
+    install_docker
     install_rust
     install_uv
     install_python_tools

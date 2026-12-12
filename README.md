@@ -95,7 +95,7 @@ Bootstrap and install scripts live in `scripts/`. The steps both bootstrap scrip
 
 | Script | Purpose |
 |---|---|
-| `bootstrap_macos.sh` | Full Mac setup (Homebrew and the `Brewfile`, Rust, uv, Python CLI tools, mise tools, Claude Code, Codex, agy), then runs `install.py` |
+| `bootstrap_macos.sh` | Full Mac setup (Homebrew and the `Brewfile`, Docker Desktop, Rust, uv, Python CLI tools, mise tools, Claude Code, Codex, agy), then runs `install.py` |
 | `bootstrap_ubuntu.sh` | Full Ubuntu instance setup (apt packages, Rust, uv, Python CLI tools, mise, Claude Code, Codex, agy) |
 | `install_conda.sh` | Install Miniconda and create a clean `main` environment |
 
