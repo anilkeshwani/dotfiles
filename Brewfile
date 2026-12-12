@@ -6,7 +6,6 @@
 # Python from uv and Rust from rustup, so none of them are listed here.
 
 tap "anilkeshwani/tap"
-tap "anomalyco/tap"
 
 # Shell and core utilities
 brew "bash"
@@ -76,7 +75,7 @@ brew "gemini-cli"
 brew "notify"
 brew "pup"
 brew "slackdump"
-brew "anomalyco/tap/opencode"
+brew "opencode"
 
 # Apps and fonts
 cask "anilkeshwani/tap/tessera"
