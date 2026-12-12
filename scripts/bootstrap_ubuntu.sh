@@ -12,7 +12,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 export DEBIAN_FRONTEND=noninteractive
 
-# install_rust, install_uv, install_python_tools, install_mise, install_claude
+# install_rust, install_uv, install_python_tools, install_mise, install_claude,
+# install_codex, install_agy
 . "${SCRIPT_DIR}/bootstrap_common.sh"
 
 # ---------------------------------------------------------------------------
@@ -274,6 +275,8 @@ main() {
     install_python_tools
     install_mise
     install_claude
+    install_codex
+    install_agy
 
     echo ""
     echo "=== Bootstrap complete ==="

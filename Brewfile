@@ -4,6 +4,8 @@
 #
 # Node, pnpm, delta and television come from mise (home/.config/mise/config.toml),
 # Python from uv and Rust from rustup, so none of them are listed here.
+# Claude Code, Codex and agy come from their vendors' installers
+# (scripts/bootstrap_common.sh).
 
 tap "anilkeshwani/tap"
 
@@ -82,7 +84,6 @@ brew "opencode"
 # Apps and fonts
 cask "anilkeshwani/tap/tessera"
 cask "basictex"
-cask "codex"
 cask "db-browser-for-sqlite"
 cask "docker-desktop"
 cask "figma"

@@ -87,3 +87,36 @@ install_claude() {
     curl -fsSL https://claude.ai/install.sh | bash
     echo "Claude Code installed."
 }
+
+# ---------------------------------------------------------------------------
+# Codex, with OpenAI's installer (into ~/.local/bin). It adds a PATH line to
+# ~/.zprofile or ~/.bash_profile unless ~/.local/bin is already on PATH, which
+# the export at the top of this file ensures. Update by rerunning the installer.
+# ---------------------------------------------------------------------------
+
+install_codex() {
+    if command -v codex >/dev/null 2>&1; then
+        echo "--- Codex already installed ---"
+        return
+    fi
+    echo "--- Installing Codex ---"
+    curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
+}
+
+# ---------------------------------------------------------------------------
+# Antigravity CLI (agy), with Google's installer. It ends by running
+# `agy install`, which may edit ~/.zshrc and friends, and has no flag to skip
+# that. Running it before install.py makes that harmless: install.py backs up
+# any rc file it finds and replaces it with the tracked symlink. On a rerun the
+# installer exits early because agy exists, and agy updates itself.
+# On Ubuntu, install.py runs after this script, so the same holds.
+# ---------------------------------------------------------------------------
+
+install_agy() {
+    if command -v agy >/dev/null 2>&1; then
+        echo "--- agy already installed ---"
+        return
+    fi
+    echo "--- Installing agy ---"
+    curl -fsSL https://antigravity.google/cli/install.sh | bash
+}

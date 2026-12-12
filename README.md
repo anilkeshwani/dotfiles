@@ -35,7 +35,7 @@ path, VS Code setting or general shell dotfile.
 
 ## Antigravity CLI (agy) with Gemini 4 Argon
 
-`scripts/bootstrap_macos.sh` installs agy with Google's installer (`curl -fsSL https://antigravity.google/cli/install.sh | bash`) into `~/.local/bin`, before `install.py` runs. agy updates itself.
+Both bootstrap scripts install agy with Google's installer (`curl -fsSL https://antigravity.google/cli/install.sh | bash`) into `~/.local/bin`, before `install.py` runs. agy updates itself.
 
 | Tracked file | Installed at | How |
 |---|---|---|
@@ -91,12 +91,12 @@ When spinning up a new machine, you need to set up SSH keys to authenticate with
 
 ## Bootstrapping Machines
 
-Bootstrap and install scripts live in `scripts/`. The steps both bootstrap scripts share (Rust, uv, Python CLI tools, mise, Claude Code) live in `scripts/bootstrap_common.sh`.
+Bootstrap and install scripts live in `scripts/`. The steps both bootstrap scripts share (Rust, uv, Python CLI tools, mise, Claude Code, Codex, agy) live in `scripts/bootstrap_common.sh`.
 
 | Script | Purpose |
 |---|---|
-| `bootstrap_macos.sh` | Full Mac setup (Homebrew and the `Brewfile`, Rust, uv, Python CLI tools, mise tools, Claude Code, agy), then runs `install.py` |
-| `bootstrap_ubuntu.sh` | Full Ubuntu instance setup (apt packages, Rust, uv, Python CLI tools, mise, Claude Code) |
+| `bootstrap_macos.sh` | Full Mac setup (Homebrew and the `Brewfile`, Rust, uv, Python CLI tools, mise tools, Claude Code, Codex, agy), then runs `install.py` |
+| `bootstrap_ubuntu.sh` | Full Ubuntu instance setup (apt packages, Rust, uv, Python CLI tools, mise, Claude Code, Codex, agy) |
 | `install_conda.sh` | Install Miniconda and create a clean `main` environment |
 
 Bootstrap a Mac:
