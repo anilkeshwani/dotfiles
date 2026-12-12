@@ -89,7 +89,7 @@ When spinning up a new machine, you need to set up SSH keys to authenticate with
 
 ## Bootstrapping Machines
 
-Bootstrap and install scripts live in `scripts/`:
+Bootstrap and install scripts live in `scripts/`. The steps both bootstrap scripts share (Rust, uv, Python CLI tools, mise, Claude Code) live in `scripts/bootstrap_common.sh`.
 
 | Script | Purpose |
 |---|---|

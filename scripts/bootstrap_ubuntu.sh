@@ -12,6 +12,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 export DEBIAN_FRONTEND=noninteractive
 
+# install_rust, install_uv, install_python_tools, install_mise, install_claude
+. "${SCRIPT_DIR}/bootstrap_common.sh"
+
 # ---------------------------------------------------------------------------
 # Privilege detection
 #   Decided once, up front, so the password prompt (if any) comes first.
@@ -257,91 +260,6 @@ install_ghostty_terminfo() {
 }
 
 # ---------------------------------------------------------------------------
-# Rust (via rustup)
-# ---------------------------------------------------------------------------
-
-install_rust() {
-    if command -v rustup >/dev/null 2>&1; then
-        echo "--- Rust already installed, updating ---"
-        rustup update
-    else
-        echo "--- Installing Rust via rustup ---"
-        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-        # Make cargo available for the rest of this script
-        . "${HOME}/.cargo/env"
-    fi
-    echo "Rust $(rustc --version) installed."
-}
-
-# ---------------------------------------------------------------------------
-# UV (Python package manager)
-# ---------------------------------------------------------------------------
-
-install_uv() {
-    if command -v uv >/dev/null 2>&1; then
-        echo "--- uv already installed, skipping ---"
-        return
-    fi
-    echo "--- Installing uv ---"
-    curl -LsSf https://astral.sh/uv/install.sh | sh
-    # Make uv available for the rest of this script
-    . "${HOME}/.local/bin/env"
-    echo "uv installed."
-}
-
-# ---------------------------------------------------------------------------
-# Python CLI tools wrapped by aliases in home/.aliases (black, isort, dog)
-#   Installed as isolated uv tools into ~/.local/bin. An activated project
-#   venv still takes precedence on PATH.
-# ---------------------------------------------------------------------------
-
-install_python_tools() {
-    echo "--- Installing Python CLI tools via uv ---"
-    local tool
-    for tool in black isort pygments; do
-        uv tool install --quiet "${tool}"
-    done
-    echo "Python CLI tools installed."
-}
-
-# ---------------------------------------------------------------------------
-# mise: installs the Node and standalone CLI versions listed in
-#   home/.config/mise/config.toml (why mise: see "Tool versions" in README.md).
-#   Resolving "latest" calls the GitHub API, limited to 60 requests/hour
-#   without auth; export GITHUB_TOKEN first on a shared or busy IP.
-# ---------------------------------------------------------------------------
-
-install_mise() {
-    if command -v mise >/dev/null 2>&1; then
-        echo "--- mise already installed ---"
-    else
-        echo "--- Installing mise ---"
-        curl -fsSL https://mise.run | sh
-        # The installer targets ~/.local/bin but cannot change this script's PATH
-        export PATH="${HOME}/.local/bin:${PATH}"
-    fi
-    echo "--- Installing tools from the dotfiles mise config ---"
-    # Read the config from the repo: install.py, which links it into
-    # ~/.config/mise, runs after this script
-    MISE_GLOBAL_CONFIG_FILE="${REPO_DIR}/home/.config/mise/config.toml" mise install --yes
-    echo "mise tools installed."
-}
-
-# ---------------------------------------------------------------------------
-# Claude Code
-# ---------------------------------------------------------------------------
-
-install_claude() {
-    if command -v claude >/dev/null 2>&1; then
-        echo "--- Claude Code already installed, skipping ---"
-        return
-    fi
-    echo "--- Installing Claude Code ---"
-    curl -fsSL https://claude.ai/install.sh | bash
-    echo "Claude Code installed."
-}
-
-# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -361,7 +279,7 @@ main() {
     echo "=== Bootstrap complete ==="
     echo "Next steps:"
     echo "  1. Set up SSH keys and clone dotfiles"
-    echo "  2. Run: uv run --script install.py"
+    echo "  2. Run: ~/.local/bin/uv run --script install.py"
     echo "  3. Open a new shell session"
 }
 
