@@ -76,7 +76,6 @@ brew "openvpn"
 
 # Other CLIs
 brew "defaultbrowser"
-brew "gemini-cli"
 brew "notify"
 brew "slackdump"
 brew "opencode"
