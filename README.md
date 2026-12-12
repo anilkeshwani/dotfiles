@@ -93,8 +93,17 @@ Bootstrap and install scripts live in `scripts/`:
 
 | Script | Purpose |
 |---|---|
+| `bootstrap_macos.sh` | Full Mac setup (Homebrew and the `Brewfile`, Rust, uv, Python CLI tools, mise tools, Claude Code), then runs `install.py` |
 | `bootstrap_ubuntu.sh` | Full Ubuntu instance setup (apt packages, Rust, uv, Python CLI tools, mise, Claude Code) |
 | `install_conda.sh` | Install Miniconda and create a clean `main` environment |
+
+Bootstrap a Mac:
+
+```bash
+bash scripts/bootstrap_macos.sh
+```
+
+Homebrew packages are listed in `Brewfile`. To add one, add a line there and rerun the script. `brew bundle cleanup --file Brewfile` lists what is installed but not listed; add `--force` to uninstall it. The script skips steps already done, so it is safe to rerun.
 
 Bootstrap a fresh cloud instance:
 
