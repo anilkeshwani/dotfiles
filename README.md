@@ -46,6 +46,14 @@ The settings start agy in `auto` mode with the terminal sandbox on, default to `
 
 On Linux, auto mode needs unprivileged user namespaces for the sandbox. Ubuntu's default `kernel.apparmor_restrict_unprivileged_userns = 1` blocks them, and agy then starts in default mode.
 
+## Codex on API credit
+
+`codex` uses the ChatGPT login stored in `~/.codex`. `codex-api`, a shell function in `home/.functions`, runs Codex with `CODEX_HOME` set to `$CODEX_HOME_API` (default `~/.codex-api`), so requests are billed to the OpenAI API key and the ChatGPT login stays in place.
+
+On its first run the function creates the directory, links `AGENTS.md` and `agents/` from `~/.codex`, and registers `$OPENAI_API_KEY` with `codex login --with-api-key`. The key comes from `~/.secrets`, which `.zshrc` sources. Codex stores it in `$CODEX_HOME_API/auth.json`, so after rotating the key, delete that file and run `codex-api` again.
+
+`~/.codex-api` has its own `config.toml`, session history and plugins. Without a `config.toml` Codex picks its default model, so pass `-m` or add one.
+
 ## Multiple Claude Code accounts
 
 Claude Code reads its entire config tree from `$CLAUDE_CONFIG_DIR`, defaulting to `~/.claude`. That tree includes `.claude.json`, which stores `oauthAccount` — so pointing the variable at a second directory gives a second, independent login, and the subscriptions can run at the same time in different terminals.

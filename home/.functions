@@ -76,6 +76,26 @@ claude-extra() { claude_with_config_dir "${CLAUDE_CONFIG_DIR_EXTRA}" "$@"; }
 # Other launchers take the same prefix: CLAUDE_TINT=1 claude-extra
 claude-tint() { CLAUDE_TINT="${CLAUDE_TINT:-1}" command claude "$@"; }
 
+# Codex on API credit. CODEX_HOME holds auth.json, so a second home is a second login
+# and ~/.codex keeps its ChatGPT one.
+codex-api() {
+    local codex_home="${CODEX_HOME_API:-$HOME/.codex-api}" name
+    mkdir -p "$codex_home" || return 1
+    for name in AGENTS.md agents; do
+        if [ -e "$HOME/.codex/$name" ] && [ ! -e "$codex_home/$name" ]; then
+            ln -s "$HOME/.codex/$name" "$codex_home/$name"
+        fi
+    done
+    if [ ! -f "$codex_home/auth.json" ]; then
+        if [ -z "${OPENAI_API_KEY:-}" ]; then
+            echo "codex-api: OPENAI_API_KEY is not set; export it in ~/.secrets" >&2
+            return 2
+        fi
+        printenv OPENAI_API_KEY | CODEX_HOME="$codex_home" command codex login --with-api-key || return 1
+    fi
+    CODEX_HOME="$codex_home" command codex "$@"
+}
+
 set-gpu() {
     if [ -z "$1" ]; then
         echo "Enter the GPU ID(s) comma-separated for multiple GPUs, e.g., 0,1:"
